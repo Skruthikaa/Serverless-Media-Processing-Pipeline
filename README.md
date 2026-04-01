@@ -556,6 +556,8 @@ Pre-signed URLs allow:
 
 ##  Deploy Code
 
+
+```python
 import boto3
 import json
 
@@ -588,26 +590,7 @@ def lambda_handler(event, context):
             'key': key
         })
     }
-    
-```
-
----
-
-## Steps after pasting
-
-1. Go to **Lambda → PresignedURLGenerator → Code tab**
-2. Click inside the editor → press **Ctrl+A** to select all existing code → delete it
-3. Paste the code above
-4. Click the orange **Deploy** button
-5. Wait for the green "Changes deployed" banner to appear
-
----
-
-## Then test it
-
-Open your browser and go to:
-```
-https://hx3dgf5dbfweoy4dbs7njnufty0rzkjs.lambda-url.us-east-2.on.aws/?filename=test.jpg
+``` 
 
 ---
 
