@@ -556,6 +556,59 @@ Pre-signed URLs allow:
 
 ##  Deploy Code
 
+import boto3
+import json
+
+s3 = boto3.client('s3')
+SOURCE_BUCKET = 'raw-uploads-bucket-kruthika'
+
+def lambda_handler(event, context):
+    qs = event.get('queryStringParameters') or {}
+    filename = qs.get('filename', 'upload.jpg')
+    key = "logs/" + filename
+
+    url = s3.generate_presigned_url(
+        'put_object',
+        Params={
+            'Bucket': SOURCE_BUCKET,
+            'Key': key,
+            'ContentType': 'image/jpeg'
+        },
+        ExpiresIn=900
+    )
+
+    return {
+        'statusCode': 200,
+        'headers': {
+            'Access-Control-Allow-Origin': '*',
+            'Content-Type': 'application/json'
+        },
+        'body': json.dumps({
+            'upload_url': url,
+            'key': key
+        })
+    }
+    
+```
+
+---
+
+## Steps after pasting
+
+1. Go to **Lambda → PresignedURLGenerator → Code tab**
+2. Click inside the editor → press **Ctrl+A** to select all existing code → delete it
+3. Paste the code above
+4. Click the orange **Deploy** button
+5. Wait for the green "Changes deployed" banner to appear
+
+---
+
+## Then test it
+
+Open your browser and go to:
+```
+https://hx3dgf5dbfweoy4dbs7njnufty0rzkjs.lambda-url.us-east-2.on.aws/?filename=test.jpg
+
 ---
 
 ###  Screenshot
