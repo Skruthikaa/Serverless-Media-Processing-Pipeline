@@ -576,40 +576,81 @@ Pre-signed URLs allow:
 ---
 
 ##  Testing Flow
+###  Step 1: Generate Pre-Signed URL
+
+Open browser and paste your Lambda Function URL:
+
+
+https://hx3dgf5dbfweoy4dbs7njnufty0rzkjs.lambda-url.us-east-2.on.aws/?filename=test.jpg
+
+### Step 2: Copy upload_url
+
+ Copy ONLY the value of:
+
+```
+upload_url
+```
+
+### Step 3: Go to CloudShell
+
+Check file:
+
+```bash
+ls
+```
+
+ You must see:
+
+```
+test.jpg
+```
 
 ---
+
+##  Step 4: Run CURL Command
+
+Paste your URL here:
+
+```bash
+curl -X PUT "PASTE_UPLOAD_URL_HERE" \
+  -H "Content-Type: image/jpeg" \
+  --upload-file test.jpg
+```
+
+##  Step 5: Check Upload
+
+ Go to S3:
+
+```
+raw-uploads-bucket-yourname → logs/
+```
+
+ You should see:
+
+```
+test.jpg
+```
+
 
 ###  Screenshot
 
 <img width="1919" height="297" src="https://github.com/user-attachments/assets/a097cfc4-b8d6-4e5b-85f3-d9d78cc395c6" />
+<img width="1875" height="665" alt="Screenshot 2026-03-31 235719" src="https://github.com/user-attachments/assets/9cac2bb5-c9d1-4d5b-9eaa-ebba0750195e" />
+<img width="1888" height="829" alt="Screenshot 2026-04-01 000038" src="https://github.com/user-attachments/assets/b94e50ba-8bc0-4e7d-b6b6-82b49b271adb" />
+<img width="1914" height="739" alt="Screenshot 2026-04-01 000127" src="https://github.com/user-attachments/assets/9206f1f3-8a48-44fe-a124-ed12ba9250fc" />
+<img width="1912" height="704" alt="Screenshot 2026-04-01 000503" src="https://github.com/user-attachments/assets/4efd9dc2-a147-450a-a78f-8507fe2c2df6" />
+
 
 ---
 
-#  Storage Validation
+## Conclusion
 
----
+- The project implements a serverless image processing workflow using AWS Lambda and S3.
+- Uploaded images are automatically resized and watermarked using Python Pillow.
+- Pre-signed URLs enable secure and temporary uploads without exposing credentials.
+- The system is scalable, automated, and cost-efficient, handling images in near real-time.
+- Future enhancements could include bulk processing, error notifications, and faster delivery via CloudFront.
 
-##  CRR Verification
 
-* Switch to eu-west-1
-* Check file replication
-* Status = REPLICA
-
----
-
-##  Lifecycle Validation
-
-* Check rule enabled
-
----
-
-#  Conclusion
-
-This project demonstrates:
-
-* Event-driven architecture
-* Serverless processing
-* Secure file uploads
-* Cost optimization
 
 
